@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Max's Bonuses for AppLab Ultra Pack</title>
+<style>
+  :root{
+    --ink:#FFFFFF;
+    --panel:#F2F2F0;
+    --line:#DEDEDA;
+    --paper:#14161B;
+    --signal:#0E7C5A;
+    --signal-dim:#0A5A41;
+    --text-dim:#6B6F7A;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    line-height:1.5;
+  }
+
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:48px 24px 100px;
+  }
+
+  /* Eyebrow */
+  .eyebrow{
+    font-family:'Courier New',monospace;
+    font-size:15px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    text-align:center;
+    color:var(--text-dim);
+    margin-bottom:40px;
+  }
+
+  /* Headline */
+  .headline{
+    font-size:clamp(32px,5.5vw,58px);
+    font-weight:800;
+    line-height:1.08;
+    letter-spacing:-0.02em;
+    text-align:center;
+    color:var(--paper);
+    margin-bottom:20px;
+  }
+
+  .headline .accent{
+    color:var(--signal);
+  }
+
+  .subheadline{
+    font-size:19px;
+    line-height:1.5;
+    text-align:center;
+    color:var(--text-dim);
+    max-width:620px;
+    margin:0 auto 48px;
+  }
+
+  /* Image placeholder */
+  .image-placeholder{
+    width:100%;
+    aspect-ratio:16/9;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--text-dim);
+    font-family:'Courier New',monospace;
+    font-size:13px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:64px;
+  }
+
+  /* What is section */
+  .section-label{
+    font-size:12px;
+    font-family:'Courier New',monospace;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--signal);
+    margin-bottom:16px;
+  }
+
+  .what-is h2{
+    font-size:clamp(24px,3.5vw,34px);
+    font-weight:800;
+    letter-spacing:-0.01em;
+    margin-bottom:20px;
+    color:var(--paper);
+  }
+
+  .what-is p{
+    font-size:18px;
+    color:#3A3D46;
+    max-width:680px;
+    margin-bottom:16px;
+  }
+
+  .what-is{
+    margin-bottom:88px;
+    padding-bottom:64px;
+    border-bottom:1px solid var(--line);
+  }
+
+  /* Review section */
+  .review{
+    margin-bottom:88px;
+    padding-bottom:64px;
+    border-bottom:1px solid var(--line);
+  }
+
+  .review h2{
+    font-size:clamp(24px,3.5vw,34px);
+    font-weight:800;
+    letter-spacing:-0.01em;
+    margin-bottom:24px;
+    color:var(--paper);
+    max-width:600px;
+  }
+
+  .review p{
+    font-size:18px;
+    color:#3A3D46;
+    max-width:680px;
+    margin-bottom:20px;
+  }
+
+  .review p:last-child{
+    margin-bottom:0;
+  }
+
+  .review .signoff{
+    font-style:italic;
+    color:var(--text-dim);
+    font-size:16px;
+  }
+
+  /* Feature grid */
+  .feature-grid-wrap{
+    margin-bottom:88px;
+    padding-bottom:64px;
+    border-bottom:1px solid var(--line);
+  }
+
+  .feature-grid-wrap h2{
+    font-size:clamp(22px,3vw,28px);
+    font-weight:800;
+    letter-spacing:-0.01em;
+    margin-bottom:28px;
+    color:var(--paper);
+  }
+
+  .feature-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:16px;
+  }
+
+  .feature-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:22px;
+  }
+
+  .feature-card .feature-label{
+    font-size:15px;
+    font-weight:800;
+    color:var(--paper);
+    margin-bottom:6px;
+  }
+
+  .feature-card p{
+    font-size:14px;
+    color:var(--text-dim);
+  }
+
+  @media (max-width:700px){
+    .feature-grid{
+      grid-template-columns:1fr 1fr;
+    }
+  }
+
+  @media (max-width:480px){
+    .feature-grid{
+      grid-template-columns:1fr;
+    }
+  }
+
+  /* Delivery box */
+  .delivery-box{
+    margin-top:88px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-left:4px solid var(--signal);
+    border-radius:10px;
+    padding:32px;
+    text-align:center;
+  }
+
+  .delivery-box h3{
+    font-size:19px;
+    font-weight:800;
+    color:var(--paper);
+    margin-bottom:14px;
+  }
+
+  .delivery-box p{
+    font-size:16px;
+    color:#3A3D46;
+    margin-bottom:12px;
+  }
+
+  .delivery-box p:last-child{
+    margin-bottom:0;
+  }
+
+  .delivery-box .ref-code{
+    font-family:'Courier New',monospace;
+    background:var(--ink);
+    border:1px solid var(--line);
+    padding:2px 6px;
+    border-radius:4px;
+    color:var(--signal-dim);
+  }
+
+  .delivery-box img{
+    max-width:100%;
+    border-radius:8px;
+    margin-top:20px;
+  }
+
+  /* Bonus headline */
+  .bonus-headline{
+    text-align:center;
+    font-size:clamp(28px,4.5vw,44px);
+    font-weight:800;
+    line-height:1.15;
+    letter-spacing:-0.02em;
+    color:var(--paper);
+    max-width:760px;
+    margin:0 auto 8px;
+  }
+
+  .bonus-headline .accent{
+    color:var(--signal);
+  }
+
+  .bonus-sub{
+    text-align:center;
+    color:var(--text-dim);
+    font-size:18px;
+    margin-top:16px;
+  }
+
+  /* Bonus boxes */
+  .bonus-list{
+    margin-top:56px;
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+  }
+
+  .bonus-box{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:32px;
+  }
+
+  .bonus-box .bonus-tag{
+    display:inline-block;
+    font-family:'Courier New',monospace;
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--signal);
+    border:1px solid var(--signal);
+    border-radius:4px;
+    padding:4px 8px;
+    margin-bottom:16px;
+  }
+
+  .bonus-box h3{
+    font-size:22px;
+    font-weight:800;
+    letter-spacing:-0.01em;
+    color:var(--paper);
+    margin-bottom:12px;
+  }
+
+  .bonus-box p{
+    font-size:18px;
+    color:#3A3D46;
+  }
+
+  .bonus-box p + p{
+    margin-top:16px;
+  }
+
+  .bonus-box.text-only .bonus-value{
+    margin-top:16px;
+    font-size:13px;
+    color:var(--text-dim);
+  }
+
+  .bonus-box .bonus-screenshot{
+    display:block;
+    width:50%;
+    margin-left:auto;
+    margin-right:auto;
+    border-radius:8px;
+    border:1px solid var(--line);
+    margin-bottom:20px;
+  }
+
+  .bonus-box.image-side{
+    display:flex;
+    align-items:flex-start;
+    gap:32px;
+  }
+
+  .bonus-box.image-side .bonus-image{
+    flex:0 0 260px;
+  }
+
+  .bonus-box.image-side .bonus-image img{
+    display:block;
+    width:100%;
+    border-radius:8px;
+    border:1px solid var(--line);
+  }
+
+  .bonus-box.image-side .bonus-content{
+    flex:1;
+  }
+
+  .bonus-content ul{
+    margin:12px 0 0 20px;
+    color:#3A3D46;
+    font-size:17px;
+  }
+
+  .bonus-content li{
+    margin-bottom:8px;
+  }
+
+  /* Bundle headline */
+  .bundle-headline{
+    text-align:center;
+    font-size:clamp(26px,4vw,40px);
+    font-weight:800;
+    line-height:1.15;
+    letter-spacing:-0.02em;
+    color:var(--paper);
+    max-width:700px;
+    margin:88px auto 24px;
+  }
+
+  .bundle-copy{
+    text-align:left;
+    font-size:18px;
+    color:#3A3D46;
+    max-width:640px;
+    margin:0 auto 40px;
+  }
+
+  .bundle-copy ul{
+    margin:16px 0 16px 24px;
+    list-style-type:disc;
+  }
+
+  .bundle-copy li{
+    margin-bottom:6px;
+  }
+
+  /* CTA button */
+  .cta-wrap{
+    display:flex;
+    justify-content:center;
+    margin:32px 0 40px;
+  }
+
+  .cta-button{
+    display:inline-flex;
+    align-items:center;
+    gap:14px;
+    background:var(--signal);
+    color:#FFFFFF;
+    font-size:22px;
+    font-weight:800;
+    letter-spacing:-0.01em;
+    text-decoration:none;
+    padding:28px 56px;
+    border-radius:10px;
+    text-align:center;
+    transition:background 0.15s ease, transform 0.15s ease;
+  }
+
+  .cta-button svg{
+    flex:0 0 auto;
+    width:22px;
+    height:22px;
+  }
+
+  .cta-button:hover{
+    background:var(--signal-dim);
+    transform:translateY(-1px);
+  }
+
+  @media (max-width:600px){
+    .bonus-box.image-side{
+      flex-direction:column;
+      align-items:flex-start;
+    }
+    .bonus-box.image-side .bonus-image{
+      width:100%;
+      flex-basis:auto;
+    }
+  }
+
+
+  /* ---- Added for AppLab page ---- */
+  .sample-grid-heading{
+    font-size:17px;
+    font-weight:700;
+    color:var(--paper);
+    margin:28px 0 14px;
+  }
+  .sample-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+  }
+  .sample-grid img, .sample-single-image{
+    display:block;
+    width:100%;
+    height:auto;
+    border-radius:8px;
+    border:1px solid var(--line);
+  }
+  .sample-single-image{ max-width:360px; }
+
+  .what-is ul.plain{
+    margin:4px 0 20px 24px;
+    font-size:18px;
+    color:#3A3D46;
+    max-width:680px;
+  }
+  .what-is ul.plain li{ margin-bottom:6px; }
+
+  .app-group{
+    font-size:13px;
+    font-family:'Courier New',monospace;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--signal);
+    margin:32px 0 14px;
+  }
+
+  .disclosure{
+    text-align:center;
+    font-size:13px;
+    color:var(--text-dim);
+    max-width:620px;
+    margin:-16px auto 64px;
+  }
+
+  .section{
+    margin-bottom:88px;
+    padding-bottom:64px;
+    border-bottom:1px solid var(--line);
+  }
+  .section h2{
+    font-size:clamp(24px,3.5vw,34px);
+    font-weight:800;
+    letter-spacing:-0.01em;
+    margin-bottom:20px;
+    color:var(--paper);
+  }
+  .section p{
+    font-size:18px;
+    color:#3A3D46;
+    max-width:680px;
+    margin-bottom:16px;
+  }
+  .section ul.plain{
+    margin:12px 0 16px 24px;
+    font-size:18px;
+    color:#3A3D46;
+    max-width:680px;
+  }
+  .section ul.plain li{ margin-bottom:8px; }
+
+  .vendor-bonuses{
+    margin-top:32px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:28px 32px;
+  }
+  .vendor-bonuses h3{
+    font-size:18px;
+    font-weight:800;
+    margin-bottom:12px;
+    color:var(--paper);
+  }
+  .vendor-bonuses ul{
+    columns:2;
+    column-gap:32px;
+    margin-left:20px;
+    font-size:16px;
+    color:#3A3D46;
+  }
+  .vendor-bonuses li{ margin-bottom:6px; }
+  .vendor-bonuses .note{
+    font-size:13px;
+    color:var(--text-dim);
+    margin-top:12px;
+    max-width:none;
+  }
+  @media (max-width:600px){ .vendor-bonuses ul{ columns:1; } }
+
+  .price-box{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-left:4px solid var(--signal);
+    border-radius:10px;
+    padding:32px;
+    text-align:center;
+    margin-bottom:88px;
+  }
+  .price-box .was{
+    font-size:18px;
+    color:var(--text-dim);
+    text-decoration:line-through;
+  }
+  .price-box .now{
+    font-size:clamp(40px,7vw,64px);
+    font-weight:800;
+    letter-spacing:-0.02em;
+    color:var(--signal);
+    line-height:1.1;
+    margin:6px 0;
+  }
+  .price-box .label{
+    font-family:'Courier New',monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+  }
+  .price-box p{
+    font-size:16px;
+    color:#3A3D46;
+    margin-top:12px;
+  }
+  .price-box .coupon{
+    display:inline-block;
+    margin-top:16px;
+    font-family:'Courier New',monospace;
+    background:var(--ink);
+    border:1px solid var(--line);
+    padding:6px 12px;
+    border-radius:4px;
+    color:var(--signal-dim);
+    font-size:16px;
+  }
+  .price-box .fine{
+    font-size:13px;
+    color:var(--text-dim);
+  }
+
+  .honest{
+    margin-top:88px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:32px;
+  }
+  .honest h3{
+    font-size:19px;
+    font-weight:800;
+    color:var(--paper);
+    margin-bottom:14px;
+  }
+  .honest ul{
+    margin-left:20px;
+    font-size:16px;
+    color:#3A3D46;
+  }
+  .honest li{ margin-bottom:8px; }
+
+  .faq{ margin-top:88px; }
+  .faq h2{
+    font-size:clamp(22px,3vw,28px);
+    font-weight:800;
+    margin-bottom:24px;
+    color:var(--paper);
+  }
+  .faq-item{
+    border-top:1px solid var(--line);
+    padding:18px 0;
+  }
+  .faq-item:last-child{ border-bottom:1px solid var(--line); }
+  .faq-item h4{
+    font-size:17px;
+    font-weight:800;
+    margin-bottom:6px;
+    color:var(--paper);
+  }
+  .faq-item p{
+    font-size:16px;
+    color:#3A3D46;
+  }
+
+  .urgency{
+    text-align:center;
+    max-width:680px;
+    margin:0 auto;
+  }
+  .urgency h2{
+    font-size:clamp(24px,3.5vw,34px);
+    font-weight:800;
+    letter-spacing:-0.01em;
+    margin:88px 0 16px;
+    color:var(--paper);
+  }
+  .urgency p{
+    font-size:18px;
+    color:#3A3D46;
+    margin-bottom:12px;
+  }
+
+  .footer-disclosure{
+    margin-top:64px;
+    font-size:12px;
+    line-height:1.6;
+    color:var(--text-dim);
+    text-align:center;
+    max-width:700px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+
+    <div class="eyebrow">Max's Bonuses for AppLab Ultra Pack</div>
+
+    <h1 class="headline">
+      Build Your Own Web or Phone App <span class="accent">Without Writing a Line of Code</span>
+    </h1>
+
+    <p class="subheadline">
+      AppLab guides you from idea to planned, built, and launched using an AI builder like Lovable, Bolt, or Cursor. One-time price, no monthly AppLab fee.
+    </p>
+
+    <img src="applabheader.jpg" alt="AppLab preview" style="width:100%; border-radius:8px; margin-bottom:64px; display:block;">
+
+    <div class="cta-wrap">
+      <a href="https://jvz5.com/c/289/461411" class="cta-button">
+        Get AppLab Ultra Pack + My Bonuses
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+
+    <div class="section">
+      <div class="section-label">The problem</div>
+      <h2>Have an App Idea but No Idea How to Build It?</h2>
+      <p>
+        You've probably thought it before: "Someone should make an app for that."
+      </p>
+      <p>
+        Then reality hits. Developers are expensive. Learning to code takes months. And AI app builders are powerful, but a blank prompt box doesn't tell you what to build, what to ask for, or what to do when a step breaks.
+      </p>
+      <p>
+        <strong>AppLab fills that gap.</strong> It's a step-by-step system that takes you from idea to launch, using the AI builder of your choice.
+      </p>
+    </div>
+
+    <div class="what-is">
+      <h2>What is AppLab?</h2>
+      <p>
+        AppLab is a one-time-purchase toolkit from FrankenApp that helps non-coders plan and build their own web apps, mobile apps, and browser add-ons.
+      </p>
+      <p>
+        Here's how it works: <strong>you type in a rough idea of what you want your app to do.</strong> That's it.
+      </p>
+      <p>
+        AppLab's AI turns your rough idea into a detailed, build-ready plan to use with any AI coding tool, like Lovable, Bolt, Cursor, or Claude Code.
+      </p>
+      <p>
+        It comes with <strong>1,585+ ready-made kits</strong> for every part of an app, like:
+      </p>
+      <ul class="plain">
+        <li>Sign-in and user accounts</li>
+        <li>Payments</li>
+        <li>Memberships</li>
+        <li>Bookings</li>
+        <li>Admin dashboards</li>
+        <li>...and much more</li>
+      </ul>
+      <p>
+        AppLab's AI picks the best kits and fills in the technical details based on your description, then gives you everything ready to use with your AI coding tool.
+      </p>
+      <p>
+        <strong>You don't need to know how to code. You don't even need to write complex prompts.</strong> AppLab handles the technical side for you, starting from your rough idea.
+      </p>
+    </div>
+
+    <div class="feature-grid-wrap">
+      <div class="section-label">Examples from the AppLab sales page</div>
+      <h2>What kind of apps can you create?</h2>
+      <p style="font-size:18px;color:#3A3D46;max-width:680px;margin-bottom:8px;">
+        AppLab is built for tools like these, the kind people already pay for every month.
+      </p>
+      <h3 class="app-group">Video tools</h3>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-label">AI Presenter Videos</div>
+          <p>Type a script, get a talking presenter.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-label">Captions Maker</div>
+          <p>Bold captions on any clip in seconds.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-label">Shorts Maker</div>
+          <p>Turn one long video into ten Shorts.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-label">Thumbnail Maker</div>
+          <p>Click-worthy thumbnails in one go.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-label">Voiceover Studio</div>
+          <p>Natural voices for ads and courses.</p>
+        </div>
+      </div>
+      <h3 class="app-group">Marketing tools</h3>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-label">Page &amp; Funnel Builder</div>
+          <p>Your own page builder with your name on it.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-label">Email &amp; Text Sender</div>
+          <p>Offers that bring buyers back.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-label">Social Post Planner</div>
+          <p>A month of posts planned in one sitting.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-label">Ad Copy Writer</div>
+          <p>Scroll-stopping ads in seconds.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-label">Lead Magnet Maker</div>
+          <p>Quizzes, checklists and freebies that grow a list.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-label">Review Booster</div>
+          <p>Turns happy customers into 5-star reviews.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-label">QR &amp; Link Tracker</div>
+          <p>See every scan and click.</p>
+        </div>
+      </div>
+      <h3 class="app-group">SEO tools</h3>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-label">Keyword Finder</div>
+          <p>Shows what people search for, so you get found first.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-label">Rank Tracker</div>
+          <p>Shows clients where they rank on Google.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-label">Website Checkup</div>
+          <p>Scans a site and lists what to fix.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-label">AI Article Writer</div>
+          <p>Ready-to-post articles that pull in free visitors.</p>
+        </div>
+      </div>
+      <h3 class="app-group">Your own idea</h3>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-label">Your Idea Here</div>
+          <p>Bookings, members areas, quizzes, courses. If you can dream it, AppLab plans it.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-grid-wrap">
+      <h2>What You Get With The Ultra Pack</h2>
+      <p style="font-size:18px;color:#3A3D46;max-width:680px;margin-bottom:28px;">
+        The Ultra Pack is the biggest version of AppLab. It combines the Personal and Agency licences, plus every bonus.
+      </p>
+      <div class="feature-grid">
+
+        <div class="feature-card">
+          <div class="feature-label">Idea Lab</div>
+          <p>Nearly 300 app ideas, plus FrankenBot to help you find or sharpen your own.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-label">Ready-Made Kits</div>
+          <p>1,585+ ready-made kits and 131 starter kits so you aren't building every feature from scratch.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-label">Step-by-Step Prompts</div>
+          <p>Prompts you paste into any AI builder, such as Lovable, Bolt, or Cursor.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-label">Web, Mobile &amp; Extensions</div>
+          <p>Plan and build web apps, mobile apps, and browser extensions.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-label">Sign-In, Admin &amp; Payments</div>
+          <p>The features most apps need are built in, not an afterthought.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-label">Prompt Boost &amp; Repair Bay</div>
+          <p>Sharpen your prompts and fix steps that fail, so you don't get stuck.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-label">40+ Video Tutorials</div>
+          <p>Follow along on screen instead of guessing what to do next.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-label">Launch Plans &amp; Marketing Hub</div>
+          <p>A Spark Week plan, a 30-day plan, 20 free customer-acquisition methods, brand assets, and pricing guidance.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-label">Commercial &amp; White-Label Licences</div>
+          <p>Personal and Agency licences together, with no royalty or platform fee.</p>
+        </div>
+
+      </div>
+
+      <div class="vendor-bonuses">
+        <h3>Also included with the Ultra Pack (from the vendor)</h3>
+        <ul>
+          <li>DoneDeck, the finished team to-do app from the demo</li>
+          <li>The app built live</li>
+          <li>Browser add-ons (launch week only)</li>
+          <li>Launch Kit</li>
+          <li>First 100 Users Playbook</li>
+          <li>SaaS Money Machine</li>
+          <li>100 Micro-SaaS ideas</li>
+          <li>Business Booster Pack</li>
+          <li>Founders Club (closes 6 December)</li>
+          <li>A showcase listing with a promo video</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="price-box">
+      <div class="label">Ultra Pack price</div>
+      <div class="was">Regular price $397</div>
+      <div class="now">$197</div>
+      <div class="label">One-time webinar price</div>
+      <p>Or pay just <strong>$97</strong> with coupon:</p>
+      <span class="coupon">CYBER100</span>
+      <p class="fine">Per the vendor, the coupon applies only during the webinar. Check the checkout page for the current price.</p>
+    </div>
+
+    <div class="cta-wrap">
+      <a href="https://jvz5.com/c/289/461411" class="cta-button">
+        Get AppLab Ultra Pack + My Bonuses
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <h2 class="bonus-headline">
+      Buy AppLab From My Link And Get <span class="accent">These Bonuses...</span>
+    </h2>
+    <div class="bonus-sub">All of these bonuses are brand new and custom created specifically for this offer. You cannot get them from anyone else. And every bonus comes with full PLR rights, so you're free to rebrand them or sell them.</div>
+
+    <div class="bonus-list">
+
+      <div class="bonus-box image-side">
+        <div class="bonus-image" style="flex-basis:220px;">
+          <img src="ad-social-image-prompt-generator.jpg" alt="The Promo Image Prompt Generator preview">
+        </div>
+        <div class="bonus-content">
+          <span class="bonus-tag">Bonus #1</span>
+          <h3>The Promo Image Prompt Generator</h3>
+          <p>
+            Need images to promote your new software, app, or product? This interactive tool builds one master prompt that tells ChatGPT, Claude, or Gemini to write a separate, ready-to-paste image prompt for every size you choose.
+          </p>
+          <p><strong>What’s inside:</strong></p>
+          <ul>
+            <li><strong>14 Ready-Made Sizes:</strong> Pick from 7 social post sizes (Instagram, Facebook, Stories and Reels, Pinterest, YouTube, and more) and 7 standard banner ad sizes.</li>
+            <li><strong>Describe It or Paste a Link:</strong> Write a quick description of your offer, or just point the AI to your sales page and let it work out the details.</li>
+            <li><strong>Upload Your Product Image or Logo:</strong> Your brand colors are picked up automatically, and your image never leaves your browser.</li>
+            <li><strong>3 Ways To Use Your Image:</strong> Use it as a reference, leave clear space so you can add your real box cover or logo yourself, or ask for a 3D mockup.</li>
+            <li><strong>Text Built Into Every Image:</strong> Your headline and button text are written into each image prompt, with layouts adjusted for every size.</li>
+            <li><strong>Style, Mood &amp; Policy Settings:</strong> Choose a look and tone, and switch on a stricter ad-policy mode for sensitive niches.</li>
+          </ul>
+          <p style="margin-top:16px;">
+            Fill in the blanks, hit generate, paste the master prompt into your AI chatbot, and you'll get a full set of image prompts for your whole campaign.
+          </p>
+        </div>
+      </div>
+
+      <div class="bonus-box image-side">
+        <div class="bonus-image" style="flex-basis:220px;">
+          <img src="app-launch-email-sequence-prompt-generator.jpg" alt="The App Launch Email Sequence Prompt Generator preview">
+        </div>
+        <div class="bonus-content">
+          <span class="bonus-tag">Bonus #2</span>
+          <h3>The App Launch Email Sequence Prompt Generator</h3>
+          <p>
+            You've built your app. Now you need to tell people about it. This interactive tool builds one master prompt that tells ChatGPT, Claude, or Gemini to write a complete email sequence to announce and sell your app, software, or product.
+          </p>
+          <p><strong>What’s inside:</strong></p>
+          <ul>
+            <li><strong>4 Sequence Types:</strong> Launch announcement, pre-launch buildup, free trial and onboarding, or a flash sale. Choose 3, 5, or 7 emails.</li>
+            <li><strong>Every Email Has a Job:</strong> Announcement, how it works, benefits, objections answered, last call, and more, so the sequence doesn't repeat itself.</li>
+            <li><strong>Describe It or Paste a Link:</strong> Write a quick description of your app, or point the AI to your sales page.</li>
+            <li><strong>Everything You Need Per Email:</strong> Five subject line options, preview text, the full email body, a call to action, and a suggested send time.</li>
+            <li><strong>Write in Your Own Voice (Optional):</strong> Paste a sample of your writing and the AI matches your style.</li>
+            <li><strong>Tone, Length &amp; Safeguards:</strong> Pick the tone and email length, with built-in rules against invented testimonials, results, or fake deadlines.</li>
+          </ul>
+          <p style="margin-top:16px;">
+            Fill in the blanks, hit generate, paste the prompt into your AI chatbot, and you'll have a full launch email sequence ready to edit and send.
+          </p>
+        </div>
+      </div>
+
+      <div class="bonus-box image-side">
+        <div class="bonus-image" style="flex-basis:220px;">
+          <img src="software-box-prompt-generator.jpg" alt="Software Box Prompt Generator preview">
+        </div>
+        <div class="bonus-content">
+          <span class="bonus-tag">Bonus #3</span>
+          <h3>Software Box Prompt Generator</h3>
+          <p>
+            A software box makes a digital product look real, valuable, and easy to understand at a glance. The problem is that most people don't have the design skills or the budget to get one made.
+          </p>
+          <p>
+            This tool fixes that. Describe your product in plain English, then pick the look and feel from simple dropdowns: art style, mood, colors, fonts, and proportions. You can also tick the platform badges you want to show on the box.
+          </p>
+          <p>
+            The tool turns your choices into a structured prompt you paste into any AI chat tool, so you get a box design concept without writing a single prompt yourself.
+          </p>
+          <div class="sample-grid-heading">Check out these example images created with this tool...</div>
+          <div class="sample-grid">
+            <img src="software-example-1.jpg" alt="Software box sample: PromptVault Starter Pack">
+            <img src="software-example-2.jpg" alt="Software box sample: FunnelForge Campaign Builder">
+            <img src="software-example-3.jpg" alt="Software box sample: FormFlow Pro Edition">
+            <img src="software-example-4.jpg" alt="Software box sample: ReelMaker AI Studio">
+          </div>
+        </div>
+      </div>
+
+      <div class="bonus-box image-side">
+        <div class="bonus-image" style="flex-basis:220px;">
+          <img src="logo-app-icon-prompt-generator.jpg" alt="Software Logo &amp; App Icon Prompt Generator preview">
+        </div>
+        <div class="bonus-content">
+          <span class="bonus-tag">Bonus #4</span>
+          <h3>Software Logo &amp; App Icon Prompt Generator</h3>
+          <p>
+            A good logo makes a membership site, software product, or app look established from day one. Most people either pay a designer or settle for something generic.
+          </p>
+          <p>
+            This tool helps you create logo concepts and app icons. Choose a full logo, a symbol only, a text-only wordmark, or a square app icon. Describe your brand, then pick the product type, symbol idea, style, colors, fonts, and background from simple dropdowns.
+          </p>
+          <p>
+            You can also tick design requirements like "works in a single color" or "stays clear at tiny sizes". The tool builds a structured prompt for any AI chat tool, and it tells the AI to keep the design simple and original instead of copying existing brands.
+          </p>
+          <div class="sample-grid-heading">Check out this example image created with this tool...</div>
+          <img class="sample-single-image" src="logo-example.jpeg" alt="Logo sample: Spark Circle">
+        </div>
+      </div>
+
+      <div class="bonus-box image-side">
+        <div class="bonus-image" style="flex-basis:220px;">
+          <img src="app-and-software-mockup-builder.jpg" alt="The App &amp; Software Mockup Builder preview">
+        </div>
+        <div class="bonus-content">
+          <span class="bonus-tag">Bonus #5</span>
+          <h3>The App &amp; Software Mockup Builder</h3>
+          <p>
+            Need professional-looking images of your app or software on a real device? This tool places your own screenshot inside a phone, tablet, laptop, or monitor, tilts it in 3D, and gives you a ready-to-use PNG. No design skills needed, and no AI chatbot required.
+          </p>
+          <p><strong>What’s inside:</strong></p>
+          <ul>
+            <li><strong>8 Device Mockups:</strong> Three phone styles, a tablet (portrait and landscape), a laptop, a desktop monitor, and a browser window, each in four frame colors.</li>
+            <li><strong>Use Your Own Screenshot:</strong> Your image stays in your browser. Choose to fill the screen or fit the whole image, and pick whether to keep the top, middle, or bottom.</li>
+            <li><strong>3D Angles:</strong> Choose a preset like Angled left, Angled right, or Floating, or fine-tune the turn and tilt with sliders.</li>
+            <li><strong>Backgrounds:</strong> Solid colors, gradients, a transparent background, or your own background image.</li>
+            <li><strong>Shadows &amp; Reflections:</strong> Add a soft, strong, or floating shadow, plus an optional floor reflection.</li>
+            <li><strong>Download in Any Size:</strong> Social post, story, link image, and widescreen sizes, a custom size, or a device-only transparent PNG to drop into your own designs.</li>
+          </ul>
+          <p style="margin-top:16px;">
+            Upload your screenshot, pick a device and an angle, and download your mockup in seconds.
+          </p>
+          <div class="sample-grid-heading">Check out these example images created with this tool...</div>
+          <img src="3d-device-mockups-samplaes.png" alt="Example 3D device mockups created with the App &amp; Software Mockup Builder" style="display:block;width:100%;height:auto;border-radius:8px;">
+        </div>
+      </div>
+
+    </div>
+
+    <div class="cta-wrap">
+      <a href="https://jvz5.com/c/289/461411" class="cta-button">
+        Yes, I Want AppLab Ultra Pack + The Bonuses
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="section" style="margin-top:88px;">
+      <div class="section-label">Is it for you?</div>
+      <h2>Who Is AppLab For?</h2>
+      <ul class="plain">
+        <li><strong>Complete beginners</strong> with an app idea and no coding skills</li>
+        <li><strong>Freelancers and agency owners</strong> who want to build apps for clients (the Agency licence covers white-label use)</li>
+        <li><strong>Side-hustlers</strong> looking to launch a small software product</li>
+        <li><strong>Business owners</strong> who want a custom tool without hiring a developer</li>
+      </ul>
+    </div>
+
+    <div class="honest">
+      <h3>Before You Buy: The Honest Details</h3>
+      <ul>
+        <li><strong>Extra costs:</strong> Builder, hosting, payment processor, and app store fees are separate from AppLab.</li>
+        <li><strong>No guarantees:</strong> AppLab does not guarantee income or app store approval. Results depend on your idea and your effort.</li>
+        <li><strong>Mobile:</strong> Lovable's mobile app beta is invite-only, so mobile building through Lovable is described as "coming soon."</li>
+        <li><strong>Refunds:</strong> 30 days, but only if nothing from the purchase has been downloaded or used.</li>
+        <li>AppLab is not affiliated with any AI builder it mentions, and JVZoo is the retailer.</li>
+      </ul>
+    </div>
+
+    <div class="urgency">
+      <h2>Don't Wait: The Clock Is Running</h2>
+      <p>
+        The Founders Club closes on <strong>6 December</strong>, and the browser add-ons bonus is available during launch week only. My bonuses are available only while this offer is live.
+      </p>
+      <p><strong>Your idea has been sitting in your head long enough. Let's get it built.</strong></p>
+    </div>
+
+    <div class="cta-wrap">
+      <a href="https://jvz5.com/c/289/461411" class="cta-button">
+        Get AppLab Ultra Pack + My Bonuses
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="faq">
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <h4>Do I need to know how to code?</h4>
+        <p>No. AppLab is built for non-coders and gives you prompts to paste into your AI builder.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Which AI builder do I need?</h4>
+        <p>The prompts work with any AI builder, such as Lovable, Bolt, or Cursor. You'll pay your builder separately.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What's the difference between the Ultra Pack and the standard versions?</h4>
+        <p>The Ultra Pack bundles the Personal and Agency licences plus all the vendor bonuses, the live build, and the Founders Club.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Can I use it for client work?</h4>
+        <p>Yes. The Ultra Pack includes commercial and white-label rights.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How do I get my bonuses from you?</h4>
+        <p>Buy through my link. The bonuses are delivered automatically inside the JVZoo delivery page (see below).</p>
+      </div>
+    </div>
+
+    <div class="delivery-box">
+      <h3>Bonuses Delivery</h3>
+      <p>
+        The bonuses will be auto-delivered inside the JVZoo delivery page. To qualify for
+        the bonuses, make sure you see this text at the bottom of the checkout page:
+      </p>
+      <p><span class="ref-code">"You have been referred by Max R (#289)"</span></p>
+      <img src="referred_by.png" alt="Terms of sale showing referred by Max R (#289)">
+    </div>
+
+    <p class="footer-disclosure">
+      Disclosure: This page contains affiliate links. I may earn a commission if you purchase, at no extra cost to you. I only promote products I believe can help my audience. Income and results are not guaranteed.
+    </p>
+
+  </div>
+
+</body>
+</html>
